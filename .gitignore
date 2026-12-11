@@ -29,5 +29,6 @@ skills-lock.json
 # tasteskill inspector screenshots and reports (local only)
 .taste-skill/
 
-# Printed portfolio (npm run portfolio-pdf)
+# Printed portfolios (npm run portfolio-pdf, npm run full-portfolio-pdf)
 Kasin-Ito-Sato-Portfolio.pdf
+Kasin-Ito-Sato-Full-Portfolio.pdf

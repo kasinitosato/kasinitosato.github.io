@@ -1,10 +1,13 @@
-// Prints the two-page portfolio highlights (src/pages/print/portfolio.astro) to a PDF for job applications.
+// Prints a portfolio page from src/pages/print/ to a PDF for job applications.
 //
-// Run it with:   npm run portfolio-pdf
+// Run it with:   npm run portfolio-pdf        (the two-page highlights, Kasin-Ito-Sato-Portfolio.pdf)
+//           or:  npm run full-portfolio-pdf   (the whole home page, Kasin-Ito-Sato-Full-Portfolio.pdf)
 //
 // That builds the site first, then this script serves dist/ on a local port,
-// opens /print/portfolio/ in headless Chrome and saves Kasin-Ito-Sato-Portfolio.pdf
-// in the project folder. The build's resized photos keep the file small enough to upload.
+// opens /print/<page>/ in headless Chrome and saves the PDF in the project folder.
+// The build's resized photos keep the file small enough to upload.
+//
+// By hand:  node tools/portfolio-pdf.mjs [page] [output file]   (defaults: portfolio, Kasin-Ito-Sato-Portfolio.pdf)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -12,7 +15,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 
-const OUT = 'Kasin-Ito-Sato-Portfolio.pdf';
+const PAGE = process.argv[2] ?? 'portfolio';
+const OUT = process.argv[3] ?? 'Kasin-Ito-Sato-Portfolio.pdf';
 const CHROME = [
   process.env.CHROME,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -20,7 +24,7 @@ const CHROME = [
   '/usr/bin/chromium',
 ].find((p) => p && existsSync(p));
 if (!CHROME) throw new Error('Google Chrome not found. Set CHROME=/path/to/chrome and try again.');
-if (!existsSync('dist/print/portfolio/index.html')) throw new Error('No build found. Run npm run build first.');
+if (!existsSync(`dist/print/${PAGE}/index.html`)) throw new Error('No build found. Run npm run build first.');
 
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
@@ -47,7 +51,7 @@ try {
     '--no-pdf-header-footer',
     '--virtual-time-budget=20000',
     `--print-to-pdf=${path.resolve(OUT)}`,
-    `http://127.0.0.1:${port}/print/portfolio/`,
+    `http://127.0.0.1:${port}/print/${PAGE}/`,
   ]);
 } finally {
   server.close();

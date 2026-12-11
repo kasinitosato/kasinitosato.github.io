@@ -1,0 +1,435 @@
+---
+// The whole home page as a PDF portfolio (letter landscape), page by page in the same order and look:
+// cover, about, what I've built (an index, then one page per build), WSP, everything, Punahou and contact.
+// Not linked from the site menus. To make the PDF, run `npm run full-portfolio-pdf`
+// (builds the site, then prints this page with Chrome).
+//
+// The builds come from src/lib/builds.ts and the full list from src/lib/rows.ts, the same as the home page,
+// so editing either updates both. The WSP and Punahou text is copied from src/pages/index.astro.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import { Image } from 'astro:assets';
+import { site } from '../../lib/site';
+import { getBuilds } from '../../lib/builds';
+import { getRows } from '../../lib/rows';
+import heroPhoto from '../../assets/hero/lanakila-express.jpg';
+import headshot from '../../assets/headshot.jpg';
+import wspPlan from '../../content/experience/wsp/spa_plan_03.jpg';
+// The rope robot's cover (plush passengers) reads as a toy at tile size; the gear train shows the build
+import gearTrain from '../../content/projects/rope-climbing-robot/09_gear_train_top_view.jpg';
+const tileOverride: Record<string, { image: ImageMetadata; position?: string }> = {
+  'rope-climbing-robot': { image: gearTrain, position: '60% 50%' },
+};
+
+const host = 'kasinitosato.github.io';
+// Links in the PDF go to the live site
+const live = (href: string) => `https://${host}${href.replace(/^\/?/, '/')}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const builds = await getBuilds();
+const rows = await getRows();
+const [emailUser, emailHost] = site.email.split('@');
+
+const wspSoftware = ['Revit', 'AutoCAD', 'TRACE 700', 'IES-VE', 'Bluebeam', 'Excel'];
+const wspStandards = ['ASHRAE 62.1', 'ASHRAE 90.1', 'IECC', 'UPC'];
+const punahou = [
+  { name: 'Go-Kart', detail: 'Engineering III', href: '/punahou/engineering-iii/go-kart/' },
+  { name: 'Lanakila Express', detail: 'Cars, track, solar charger', href: '/punahou/lanakila-express/the-train/' },
+  { name: 'Waikiki Zootopia', detail: 'Zoo enrichment toys', href: '/punahou/ke-kilohana/waikiki-zootopia/' },
+  { name: 'Machine shop tests', detail: 'Mill and lathe', href: '/punahou/#competency-tests' },
+  { name: 'Robotics TA', detail: 'Grades 4 to 6', href: '/experience/robotics-ta/' },
+];
+
+// Page numbers: cover 1, about 2, index 3, builds 4 to 9, then WSP, everything, Punahou and contact
+const firstBuildPage = 4;
+const total = firstBuildPage + builds.length + 2;
+const half = Math.ceil(rows.length / 2);
+// Long build titles step down a size so they stay on two lines and leave room for the pictures
+const titleSize = (t: string) => (t.length <= 28 ? 36 : t.length <= 44 ? 30 : 26);
+const rowColumns = [rows.slice(0, half), rows.slice(half)];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{site.name} | Portfolio</title>
+  </head>
+  <body>
+    <!-- 1. Cover: the Lanakila Express, full bleed, the same shade and type as the home page hero -->
+    <section class="page dark cover">
+      <Image src={heroPhoto} alt="" width={2200} quality={80} format="jpg" loading="eager" class="cover-photo" />
+      <div class="cover-shade"></div>
+      <div class="cover-top">
+        <span class="mark">{site.name}</span>
+        <span class="mono-label">Portfolio · 2026</span>
+      </div>
+      <div class="cover-copy">
+        <h1>{site.name}</h1>
+        <p class="cover-role">Mechanical Engineer</p>
+        <p class="cover-degree">BS Mechanical Engineering, Loyola Marymount University · May 2027</p>
+        <ul class="cover-links">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin}>linkedin.com/in/kasin-ito-sato</a></li>
+          <li><a href={`https://${host}`}>{host}</a></li>
+        </ul>
+      </div>
+      <p class="cover-caption mono-label">Lanakila Express · Punahou School</p>
+    </section>
+
+    <!-- 2. About: who I am, set as the title block of an engineering drawing -->
+    <section class="page paper">
+      <div class="intro">
+        <p class="intro-lead">
+          I'm a fourth-year mechanical engineering student at Loyola Marymount University and on our team for the 2027
+          SAE Aero Design Regular Class competition. I grew up on Oahu, learning to machine, weld and wire in the
+          Punahou School shop.
+        </p>
+        <figure class="portrait">
+          <Image src={headshot} alt="Portrait of Kasin Ito-Sato" width={700} quality={85} format="jpg" loading="eager" />
+        </figure>
+      </div>
+      <dl class="title-block">
+        <div class="tb-name"><dt>Drawn by</dt><dd>Kasin Ito-Sato</dd></div>
+        <div><dt>Title</dt><dd>Mechanical Engineer</dd></div>
+        <div><dt>School</dt><dd>Loyola Marymount University</dd></div>
+        <div><dt>Degree</dt><dd>BS Mechanical Engineering</dd></div>
+        <div><dt>Graduates</dt><dd>May 2027</dd></div>
+        <div><dt>FE exam</dt><dd>Mechanical, November 2026</dd></div>
+        <div><dt>Based in</dt><dd>Los Angeles, CA</dd></div>
+        <div><dt>Languages</dt><dd>English, Japanese</dd></div>
+        <div class="tb-wide"><dt>Working on</dt><dd>Mechanical design and CAD, thermal and flow analysis, assembly and test, GD&T</dd></div>
+        <div class="tb-wide"><dt>Looking for</dt><dd>A full-time role after I graduate where I can keep designing, building and testing</dd></div>
+        <div class="tb-wide"><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href={site.linkedin}>in/kasin-ito-sato</a></dd></div>
+        <div><dt>Portfolio</dt><dd><a href={`https://${host}`}>{host}</a></dd></div>
+      </dl>
+      <footer><span class="mark">{site.name}</span><span>About</span><span>{pad(2)} / {pad(total)}</span></footer>
+    </section>
+
+    <!-- 3. What I've built: the six tiles, each pointing to its page -->
+    <section class="page dark">
+      <h2 class="section-title">What I've built</h2>
+      <ol class="tiles">
+        {builds.map((b, i) => (
+          <li>
+            <a href={`#build-${b.slug}`}>
+              <span class="tile-photo">
+                {(tileOverride[b.slug]?.image ?? b.cover) && (
+                  <Image
+                    src={(tileOverride[b.slug]?.image ?? b.cover)!}
+                    alt=""
+                    width={800}
+                    quality={78}
+                    format="jpg"
+                    loading="eager"
+                    style={(tileOverride[b.slug]?.position ?? b.coverPosition) && `object-position: ${tileOverride[b.slug]?.position ?? b.coverPosition}`}
+                  />
+                )}
+              </span>
+              <span class="tile-line">
+                <span class="tile-num">{pad(i + 1)}</span>
+                <span class="tile-name">{b.short}</span>
+                <span class="tile-page">p. {pad(firstBuildPage + i)}</span>
+              </span>
+              <span class="tile-info">{b.info}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <footer><span class="mark">{site.name}</span><span>What I've built</span><span>{pad(3)} / {pad(total)}</span></footer>
+    </section>
+
+    <!-- 4 to 9. One page per build: the home page's panel, with room for my role and the tools -->
+    {builds.map((b, i) => (
+      <section class="page dark build" id={`build-${b.slug}`}>
+        <header class="build-head">
+          <p class="build-num">{pad(i + 1)} / {pad(builds.length)} · {b.meta}</p>
+          <h2 style={`font-size: ${titleSize(b.title)}pt`}><a href={live(b.href)}>{b.title}</a></h2>
+          <p class="build-sum">{b.summary}</p>
+        </header>
+        <div class="build-media" style={`grid-template-columns: repeat(${b.media.length}, minmax(0, 1fr))`}>
+          {b.media.map((m) => (
+            <figure class:list={[m.fit === 'contain' && 'is-contain']}>
+              <Image
+                src={m.image}
+                alt={m.alt}
+                width={b.media.length === 1 ? 2000 : b.media.length === 2 ? 1200 : 900}
+                quality={78}
+                format="jpg"
+                loading="eager"
+                style={m.position && `object-position: ${m.position}`}
+              />
+            </figure>
+          ))}
+        </div>
+        <div class="build-foot">
+          <div class="build-results">
+            <dl class="readout">
+              {b.results.map((r) => (
+                <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+              ))}
+            </dl>
+            {b.note && <p class="build-note">{b.note}</p>}
+          </div>
+          <div class="build-side">
+            {b.role && <p class="build-role"><strong>My role.</strong> {b.role}</p>}
+            {b.tools.length > 0 && (
+              <ul class="tags">{b.tools.map((t) => <li>{t}</li>)}</ul>
+            )}
+            <a class="build-link" href={live(b.href)}>{host}{b.href}</a>
+          </div>
+        </div>
+        <footer><span class="mark">{site.name}</span><span>What I've built</span><span>{pad(firstBuildPage + i)} / {pad(total)}</span></footer>
+      </section>
+    ))}
+
+    <!-- WSP: the mechanical plan as printed, in a white panel on the paper -->
+    <section class="page paper wsp">
+      <figure class="wsp-panel">
+        <figcaption class="mono-label">Mechanical plan, Hawaii Prince Waikiki Spa Renovation</figcaption>
+        <Image src={wspPlan} alt="Mechanical plan drawing for the Hawaii Prince Waikiki Spa Renovation" width={2000} quality={82} format="jpg" loading="eager" />
+      </figure>
+      <div class="wsp-text">
+        <h2 class="section-title">Intern at WSP</h2>
+        <dl class="side-facts">
+          <div><dt>Role</dt><dd>Mechanical Engineering Intern</dd></div>
+          <div><dt>Where</dt><dd>WSP in the US, Honolulu, HI</dd></div>
+          <div><dt>When</dt><dd>May 2025 to January 2026</dd></div>
+        </dl>
+        <p class="big">0.0026<span class="unit">in. w.c.</span></p>
+        <p class="soft">
+          With the team's 10% rule of thumb, my Excel pressurization tool showed a 40,000 sq ft office reaching
+          0.0026 in. w.c., under the 0.02 in. w.c. minimum. It was one of three calculation tools I built that the team
+          adopted.
+        </p>
+        <p>
+          I worked with licensed mechanical engineers to design HVAC, plumbing and fire protection systems for
+          commercial and residential projects. I sized equipment from loads cross-checked in IES-VE and TRACE 700 and
+          drafted layouts for the Hawaii Prince Waikiki Spa Renovation.
+        </p>
+        <div class="records">
+          <div><h3>Software</h3><ul>{wspSoftware.map((t) => <li>{t}</li>)}</ul></div>
+          <div><h3>Standards and codes</h3><ul>{wspStandards.map((t) => <li>{t}</li>)}</ul></div>
+        </div>
+      </div>
+      <footer><span class="mark">{site.name}</span><span>Experience</span><span>{pad(total - 2)} / {pad(total)}</span></footer>
+    </section>
+
+    <!-- Everything: the full record, every project and role with its course and date -->
+    <section class="page paper">
+      <div class="ledger-head">
+        <h2 class="section-title">Everything I've worked on</h2>
+        <p class="mono-label">{rows.length} projects and roles · <a href={live('/projects/')}>{host}/projects</a></p>
+      </div>
+      <div class="ledger">
+        {rowColumns.map((col) => (
+          <ol class="rows">
+            {col.map((r) => (
+              <li>
+                <a href={live(r.href)}>
+                  <span class="row-photo">{r.cover && <Image src={r.cover} alt="" width={320} quality={75} format="jpg" loading="eager" />}</span>
+                  <span class="row-text">
+                    <span class="row-name">{r.title}</span>
+                    <span class="row-kind">{r.course}</span>
+                  </span>
+                  <span class="row-date">{r.date}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+      <footer><span class="mark">{site.name}</span><span>Everything</span><span>{pad(total - 1)} / {pad(total)}</span></footer>
+    </section>
+
+    <!-- Punahou on the paper, then the graphite close, as the home page ends -->
+    <section class="page last">
+      <div class="punahou">
+        <h2 class="section-title">Where I started: Punahou School</h2>
+        <ul>
+          {punahou.map((p) => (
+            <li><a href={live(p.href)}><h3>{p.name}</h3><span>{p.detail}</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="close">
+        <p class="mono-label">Get in touch</p>
+        <a class="mail" href={`mailto:${site.email}`}><span>{emailUser}</span><span>@{emailHost}</span></a>
+        <div class="close-meta">
+          <p>Mechanical Engineer<br />BS Loyola Marymount University, May 2027</p>
+          <p>Los Angeles, CA<br />English and Japanese</p>
+          <p><a href={site.linkedin}>LinkedIn</a><br /><a href={live('/resume/')}>Resume</a></p>
+          <p><a href={`https://${host}`}>{host}</a><br />© 2026 {site.name}</p>
+        </div>
+        <footer><span class="mark">{site.name}</span><span>Punahou and contact</span><span>{pad(total)} / {pad(total)}</span></footer>
+      </div>
+    </section>
+  </body>
+</html>
+
+<!-- The home page's look (src/pages/index.astro): graphite and paper chapters, Newsreader headings,
+     Archivo text, IBM Plex Mono for labels and measurements, square edges and hairline rules -->
+<style is:global>
+  @page { size: 11in 8.5in; margin: 0; }
+
+  :root {
+    --graphite: #151515;
+    --graphite-up: #222222;
+    --paper: #f3efe7;
+    --paper-up: #e8e2d6;
+    --on-dark: #f3efe7;
+    --on-dark-soft: #a8a59e;
+    --on-paper: #1a1918;
+    --on-paper-soft: #5e5a53;
+    --rule-paper: rgba(26, 25, 24, 0.22);
+    --rule-dark: rgba(243, 239, 231, 0.2);
+    --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Newsreader Variable', Georgia, serif;
+    --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --side: 0.55in;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #8a867f; font: 9.4pt/1.5 var(--sans); }
+  @media print { body { background: none; } }
+  p, li, dd { text-wrap: pretty; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figure, h1, h2, h3, p, dl, dd { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--serif); font-optical-sizing: auto; font-weight: 380; }
+
+  /* Each page is one chapter: graphite or paper, the same pairs of ink, soft text, raised fill and rule */
+  .page {
+    --ink: var(--on-paper); --soft: var(--on-paper-soft); --up: var(--paper-up); --rule: var(--rule-paper);
+    width: 11in; height: 8.5in; padding: 0.5in var(--side) 0.62in;
+    position: relative; overflow: hidden; break-after: page; margin: 0 auto 0.25in;
+    display: flex; flex-direction: column; gap: 0.26in;
+    background: var(--paper); color: var(--ink);
+  }
+  .page:last-child { break-after: auto; }
+  .dark { --ink: var(--on-dark); --soft: var(--on-dark-soft); --up: var(--graphite-up); --rule: var(--rule-dark); background: var(--graphite); }
+  @media print { .page { margin: 0; } }
+
+  .mono-label, footer, dt, .build-num, .tile-num, .tile-page, .row-date, .records h3, .unit {
+    font-family: var(--mono); font-size: 6.8pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft);
+  }
+  .mark { font-family: var(--sans); font-size: 7.2pt; font-weight: 700; font-stretch: 125%; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+  .soft { color: var(--soft); }
+  .section-title { font-size: 34pt; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); }
+
+  footer { position: absolute; left: var(--side); right: var(--side); bottom: 0.26in; display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
+  footer > :last-child { text-align: right; }
+
+  /* ---------- Cover ---------- */
+  .cover { padding: 0; }
+  .cover-photo { position: absolute; inset: 0; object-position: 50% 62%; }
+  .cover-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(21, 21, 21, 0.9) 0%, rgba(21, 21, 21, 0.5) 40%, rgba(21, 21, 21, 0.15) 70%, rgba(21, 21, 21, 0.45) 100%),
+                linear-gradient(90deg, rgba(21, 21, 21, 0.55) 0%, rgba(21, 21, 21, 0) 60%);
+  }
+  .cover-top { position: absolute; top: 0.42in; left: var(--side); right: var(--side); display: flex; justify-content: space-between; align-items: baseline; }
+  .cover-top .mono-label { color: var(--on-dark); }
+  .cover-copy { position: absolute; left: var(--side); right: var(--side); bottom: 0.55in; }
+  .cover h1 { font-size: 76pt; font-weight: 360; line-height: 0.92; letter-spacing: -0.035em; }
+  .cover-role { margin-top: 0.16in; font-size: 17pt; font-weight: 650; line-height: 1.25; }
+  .cover-degree { margin-top: 0.03in; font-size: 17pt; line-height: 1.25; }
+  .cover-links { display: flex; gap: 0.36in; margin-top: 0.3in; font-size: 9.4pt; }
+  .cover-links a { border-bottom: 1px solid rgba(243, 239, 231, 0.5); padding-bottom: 1px; }
+  .cover-caption { position: absolute; right: var(--side); bottom: 0.58in; }
+
+  /* ---------- About ---------- */
+  .intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0.24in; align-items: end; flex: 1; min-height: 0; }
+  .intro-lead { grid-column: 1 / span 8; font-family: var(--serif); font-optical-sizing: auto; font-weight: 380; font-size: 30pt; line-height: 1.14; letter-spacing: -0.015em; text-wrap: pretty; }
+  .portrait { grid-column: 9 / span 4; aspect-ratio: 4 / 5; max-height: 100%; justify-self: end; overflow: hidden; }
+  .portrait img { object-position: 50% 0%; }
+  .title-block { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-left: 1px solid var(--rule); flex: none; }
+  .title-block > div { padding: 0.07in 0.1in 0.08in; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .title-block dt { margin-bottom: 0.03in; }
+  .title-block dd { font-weight: 500; font-size: 9pt; line-height: 1.35; }
+  .title-block .tb-name dd { font-family: var(--serif); font-size: 15pt; font-weight: 420; line-height: 1.05; }
+  .title-block .tb-wide { grid-column: span 2; }
+
+  /* ---------- What I've built: the tiles ---------- */
+  .tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.26in 0.24in; }
+  .tiles li { min-height: 0; }
+  .tiles a { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; }
+  .tile-photo { display: block; position: relative; overflow: hidden; background: var(--up); min-height: 0; }
+  .tile-photo img { position: absolute; inset: 0; }
+  .tile-line { display: grid; grid-template-columns: auto 1fr auto; gap: 0.1in; align-items: baseline; padding-top: 0.08in; margin-top: 0.08in; border-top: 1px solid var(--rule); }
+  .tile-name { font-weight: 600; font-size: 10pt; color: var(--ink); }
+  .tile-info { font-size: 8.4pt; color: var(--soft); padding-top: 0.02in; }
+
+  /* ---------- One build ---------- */
+  .build-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0.24in; align-items: end; }
+  .build-num { grid-column: 1 / -1; margin-bottom: 0.08in; }
+  .build h2 { grid-column: 1 / span 7; font-size: 36pt; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; color: var(--ink); }
+  .build-sum { grid-column: 8 / span 5; color: var(--soft); font-size: 9pt; line-height: 1.45; }
+  .build-media { flex: 1; min-height: 0; display: grid; gap: 4pt; }
+  .build-media figure { overflow: hidden; background: var(--up); min-height: 0; }
+  .build-media .is-contain { background: #fff; }
+  .build-media .is-contain img { object-fit: contain; padding: 3%; }
+  .build-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0.24in; align-items: start; flex: none; }
+  .build-results { grid-column: 1 / span 6; }
+  .readout { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .readout div { padding: 0.08in 0.11in 0.1in; background: var(--up); }
+  .readout div:last-child { background: var(--on-dark); }
+  .readout div:last-child dt, .readout div:last-child dd { color: var(--graphite); }
+  .readout dt { margin-bottom: 0.03in; }
+  .readout dd { font-family: var(--mono); font-size: 13pt; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .build-note { margin-top: 0.08in; font-size: 8.4pt; line-height: 1.45; color: var(--soft); }
+  .build-side { grid-column: 7 / span 6; display: grid; gap: 0.09in; }
+  .build-role { font-size: 8.8pt; line-height: 1.45; color: var(--soft); }
+  .build-role strong { color: var(--ink); font-weight: 650; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.04in; }
+  .tags li { font-family: var(--mono); font-size: 6.6pt; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.02in 0.06in; border: 1px solid var(--rule); color: var(--ink); }
+  .build-link { font-family: var(--mono); font-size: 7pt; letter-spacing: 0.02em; color: var(--ink); border-bottom: 1px solid var(--rule); justify-self: start; padding-bottom: 1px; }
+
+  /* ---------- WSP ---------- */
+  .wsp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0.34in; align-items: center; }
+  .wsp-panel { grid-column: 1 / span 7; background: #fff; border: 1px solid var(--rule-paper); border-radius: 4px; padding: 0.12in 0.16in 0.16in; }
+  .wsp-panel figcaption { margin-bottom: 0.1in; }
+  .wsp-panel img { height: auto; }
+  .wsp-text { grid-column: 8 / span 5; display: grid; gap: 0.14in; }
+  .side-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.06in 0.3in; font-size: 8.8pt; }
+  .side-facts dt { margin-bottom: 0.02in; }
+  .side-facts dd { font-weight: 600; }
+  .big { font-family: var(--serif); font-optical-sizing: auto; font-weight: 380; font-size: 58pt; line-height: 0.85; letter-spacing: -0.04em; font-variant-numeric: lining-nums; margin-top: 0.06in; }
+  .big .unit { margin-left: 0.3em; letter-spacing: 0.04em; vertical-align: top; color: var(--ink); }
+  .records { display: grid; grid-template-columns: 1fr 1fr; gap: 0.24in; border-top: 1px solid var(--rule); }
+  .records h3 { margin: 0.09in 0 0.06in; }
+  .records ul { font-weight: 600; line-height: 1.7; }
+
+  /* ---------- Everything ---------- */
+  .ledger-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.3in; }
+  .ledger { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.34in; align-content: start; }
+  .rows { border-top: 1px solid var(--rule); }
+  .rows a { display: grid; grid-template-columns: 1in minmax(0, 1fr) auto; gap: 0.16in; align-items: center; padding: 0.1in 0; border-bottom: 1px solid var(--rule); }
+  .row-photo { display: block; height: 0.66in; overflow: hidden; }
+  .row-text { display: grid; gap: 0.01in; min-width: 0; }
+  .row-name { font-weight: 600; font-size: 9.4pt; line-height: 1.25; }
+  .row-kind { font-size: 8pt; line-height: 1.35; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row-date { white-space: nowrap; text-align: right; }
+
+  /* ---------- Punahou and the close ---------- */
+  .last { padding: 0; gap: 0; }
+  .punahou { padding: 0.5in var(--side) 0.42in; }
+  .punahou .section-title { margin-bottom: 0.24in; }
+  .punahou ul { border-top: 1px solid var(--rule); }
+  .punahou a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.24in; padding: 0.09in 0; border-bottom: 1px solid var(--rule); }
+  .punahou h3 { font-size: 22pt; line-height: 1.1; letter-spacing: -0.02em; }
+  .punahou span { color: var(--soft); }
+  .close {
+    --ink: var(--on-dark); --soft: var(--on-dark-soft); --rule: var(--rule-dark);
+    flex: 1; position: relative; background: var(--graphite); color: var(--ink);
+    padding: 0.42in var(--side) 0.62in; display: flex; flex-direction: column; gap: 0.2in;
+  }
+  .mail { display: flex; flex-wrap: wrap; font-family: var(--serif); font-optical-sizing: auto; font-weight: 380; font-size: 72pt; line-height: 0.95; letter-spacing: -0.035em; }
+  .close-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.24in; padding-top: 0.14in; margin-top: auto; border-top: 1px solid var(--rule); font-size: 8.6pt; color: var(--soft); }
+  .close-meta a { color: var(--ink); }
+</style>
