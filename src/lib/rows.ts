@@ -2,7 +2,7 @@
 // (placeholders stay off both)
 import { getCollection } from 'astro:content';
 
-export type Row = { title: string; course: string; date: string; href: string; cover?: ImageMetadata; fields: string[] };
+export type Row = { title: string; course: string; outcome?: string; date: string; href: string; cover?: ImageMetadata; fields: string[] };
 
 export async function getRows(): Promise<Row[]> {
   const experienceRows: Row[] = (await getCollection('experience'))
@@ -22,6 +22,7 @@ export async function getRows(): Promise<Row[]> {
     .map((p) => ({
       title: p.data.title,
       course: p.data.course ?? p.data.role,
+      outcome: p.data.outcome,
       date: p.data.date,
       href: `/projects/${p.id}/`,
       cover: p.data.cover ?? p.data.gallery?.[0]?.images?.[0]?.src,

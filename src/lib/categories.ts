@@ -34,7 +34,7 @@ export const categories: Category[] = [
     slug: 'aerodynamics',
     name: 'Aerodynamics & Propulsion',
     intro: 'Airfoil selection, CFD and electric propulsion layout, from a wind-tunnel tested turbine to an SAE Aero cargo plane.',
-    skills: ['Airfoil selection (NACA 0012, NACA 64(2)-415)', 'SolidWorks Flow Simulation', 'Wind tunnel testing', 'Lift, torque and power hand calculations', 'Motor, ESC and battery integration', 'Trade studies'],
+    skills: ['Airfoil selection (NACA 0012, NACA 6412)', 'SolidWorks Flow Simulation', 'Wind tunnel testing', 'Lift, torque and power hand calculations', 'Motor, ESC and battery integration', 'Trade studies'],
     shareFrom: '/projects/wind-turbine/',
   },
   {

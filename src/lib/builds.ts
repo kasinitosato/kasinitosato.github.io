@@ -9,8 +9,8 @@ import turbinePhoto from '../content/projects/wind-turbine/01_final_turbine_phot
 import turbineSketch from '../content/projects/wind-turbine/07_sketch_concept.jpg';
 import turbineCalcs from '../content/projects/wind-turbine/11_hand_calcs_power_efficiency.png';
 import pantographBand from '../assets/home/pantograph-final-build.jpg';
-import saeLayout from '../content/projects/sae-aero/concept_sketch_layout.jpg';
-import saeCargo from '../content/projects/sae-aero/concept_sketch_cargo_bay.jpg';
+import saeAircraft from '../content/projects/sae-aero/cad_full_aircraft_iso.png';
+import saeTail from '../content/projects/sae-aero/cad_tail_structure.png';
 import trainFrame from '../content/punahou/lanakila-express/the-train/images/frame-and-bogies.jpg';
 import trainBender from '../content/punahou/lanakila-express/the-train/images/roller-bender.jpg';
 import trainTrack from '../content/punahou/lanakila-express/the-train/images/track-sections.jpg';
@@ -67,12 +67,12 @@ const buildList: Build[] = [
     results: [{ label: 'Power', value: 'Solar-charged batteries' }, { label: 'Riders', value: 'Hundreds at the 2022 carnival' }],
   },
   {
-    slug: 'sae-aero', short: 'SAE Aero Design', info: 'Capstone cargo plane, in progress',
+    slug: 'sae-aero', short: 'SAE Aero Design', info: 'Passed CDR: 24.2 lb predicted max takeoff weight, up 39%',
     media: [
-      { image: saeLayout, alt: 'Concept sketch of the twin-motor cargo plane layout, top and side views' },
-      { image: saeCargo, alt: 'Concept sketch of the cargo bay with stacked bottles' },
+      { image: saeAircraft, alt: 'SolidWorks model of the full aircraft: tapered high wing, two wing-mounted motors and a T-tail on an aluminum boom' },
+      { image: saeTail, alt: 'SolidWorks model of the T-tail structure on the aluminum tail boom' },
     ],
-    results: [{ label: 'Competition', value: 'SAE Aero 2027' }, { label: 'Status', value: 'In progress' }],
+    results: [{ label: 'Status', value: 'Passed CDR, build January 2027' }, { label: 'Max takeoff weight', value: '24.2 lb predicted, up 39%' }],
   },
   {
     slug: 'hydraulic-system', short: 'Hydraulic System', info: 'Pump sized for 23.4 m of head',

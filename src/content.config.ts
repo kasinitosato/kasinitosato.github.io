@@ -35,6 +35,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(), // one or two sentences shown on the project card
+      outcome: z.string().optional(), // one short result line, shown under the course in the home page's full list
       course: z.string().optional(),
       date: z.string(),
       team: z.string().optional(),

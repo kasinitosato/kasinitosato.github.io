@@ -274,7 +274,7 @@ const nav = [
                     </span>
                   )}
                   <span class="row-name">{r.title}</span>
-                  <span class="row-kind">{r.course}</span>
+                  <span class="row-kind">{r.course}{r.outcome && <span class="row-outcome">{r.outcome}</span>}</span>
                   <span class="row-date mono">{r.date}</span>
                 </a>
               </li>
@@ -582,6 +582,7 @@ const nav = [
       }
       .row-name { font-weight: 600; }
       .row-kind { font-size: var(--step-small); color: var(--soft); }
+      .row-outcome { display: block; margin-top: 2px; color: var(--ink); }
       .row-date { font-size: var(--step-label); color: var(--soft); text-align: right; white-space: nowrap; }
       @media (hover: hover) and (pointer: fine) {
         .rows:has(a:hover) a:not(:hover) { color: #716c64; } /* dimmed, still 4.5:1 */
