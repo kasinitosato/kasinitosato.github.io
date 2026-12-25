@@ -42,6 +42,14 @@ const buildList: Build[] = [
     ],
   },
   {
+    slug: 'sae-aero', short: 'SAE Aero Design', info: 'Passed CDR: 24.2 lb predicted max takeoff weight, up 39%',
+    media: [
+      { image: saeAircraft, alt: 'SolidWorks model of the full aircraft: tapered high wing, two wing-mounted motors and a T-tail on an aluminum boom' },
+      { image: saeWing, alt: 'SolidWorks model of the wing structure: laser-cut ribs on tube spars, the center box and two motors' },
+    ],
+    results: [{ label: 'Status', value: 'Passed CDR, build January 2027' }, { label: 'Max takeoff weight', value: '24.2 lb predicted, up 39%' }],
+  },
+  {
     slug: 'wind-turbine', short: 'Small Wind Turbine', info: 'Wind tunnel at 3 speeds, up to 6.2 mW',
     media: [
       { image: turbineSketch, alt: 'Concept sketch of the turbine rotor and hub' },
@@ -65,14 +73,6 @@ const buildList: Build[] = [
       { image: trainTrack, position: '50% 40%', alt: 'Finished curved track sections stacked in rows, ready to lay' },
     ],
     results: [{ label: 'Power', value: 'Solar-charged batteries' }, { label: 'Riders', value: 'Hundreds at the 2022 carnival' }],
-  },
-  {
-    slug: 'sae-aero', short: 'SAE Aero Design', info: 'Passed CDR: 24.2 lb predicted max takeoff weight, up 39%',
-    media: [
-      { image: saeAircraft, alt: 'SolidWorks model of the full aircraft: tapered high wing, two wing-mounted motors and a T-tail on an aluminum boom' },
-      { image: saeWing, alt: 'SolidWorks model of the wing structure: laser-cut ribs on tube spars, the center box and two motors' },
-    ],
-    results: [{ label: 'Status', value: 'Passed CDR, build January 2027' }, { label: 'Max takeoff weight', value: '24.2 lb predicted, up 39%' }],
   },
   {
     slug: 'hydraulic-system', short: 'Hydraulic System', info: 'Pump sized for 23.4 m of head',
