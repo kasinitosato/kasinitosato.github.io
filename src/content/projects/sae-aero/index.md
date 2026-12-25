@@ -16,8 +16,8 @@ coverAlt: SolidWorks model of the full aircraft, isometric view, with the tapere
 gallery:
   - title: CAD
     images:
-      - { src: ./cad_full_aircraft_iso.png, caption: Full aircraft (SolidWorks) }
-      - { src: ./cad_wing_structure.png, caption: "Wing structure: laser-cut ribs on tube spars, center box and wing-mounted motors" }
+      - { src: ./cad_full_aircraft_iso.png, caption: "Full aircraft (SolidWorks). The 3-blade props are placeholders; the design uses 2-blade 12x8E props" }
+      - { src: ./cad_wing_structure.png, caption: "Wing structure: laser-cut ribs on tube spars, center box and wing-mounted motors (placeholder props)" }
       - { src: ./cad_fuselage_structure.png, caption: "Fuselage structure: airfoil-shaped truss walls, with holes for the wing spars" }
       - { src: ./cad_tail_structure.png, caption: T-tail structure on the aluminum boom }
       - { src: ./cad_top_view.png, caption: "Top view: tapered wing panels, flaperons and tail" }
