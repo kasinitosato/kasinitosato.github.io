@@ -18,13 +18,22 @@ gallery:
     images:
       - { src: ./cad_full_aircraft_iso.png, caption: Full aircraft (SolidWorks) }
       - { src: ./cad_wing_structure.png, caption: "Wing structure: laser-cut ribs on tube spars, center box and wing-mounted motors" }
+      - { src: ./cad_fuselage_structure.png, caption: "Fuselage structure: airfoil-shaped truss walls, with holes for the wing spars" }
       - { src: ./cad_tail_structure.png, caption: T-tail structure on the aluminum boom }
-      - { src: ./cad_wing_top_view.png, caption: "Wing top view: tapered panels and flaperons" }
+      - { src: ./cad_top_view.png, caption: "Top view: tapered wing panels, flaperons and tail" }
       - { src: ./cad_side_view.png, caption: Side view }
+  - title: Purchased parts I modeled
+    images:
+      - { src: ./cad_purchased_parts.png, caption: "SolidWorks models of the propulsion and control parts we're buying" }
+  - title: Fuselage airflow
+    images:
+      - { src: ./cfd_fuselage_downswept.png, caption: "Downswept tail (chosen): low pressure (blue) over the top gives lift" }
+      - { src: ./cfd_fuselage_upswept.png, caption: "Upswept tail: slightly negative lift. Each plot has its own color scale" }
   - title: Concept sketches
     images:
       - { src: ./concept_sketch_layout.jpg, caption: Aircraft layout concept sketch }
       - { src: ./concept_sketch_cargo_bay.jpg, caption: Cargo bay concept sketch }
+      - { src: ./cargo_bay_bottle_layouts.png, caption: "Loading plan for 1 to 4 bottles, drawn for an early 26 in bay (now 31 in)" }
 documents:
   - { title: Critical Design Review Report, file: sae-aero-cdr-report.pdf, embed: true }
   - { title: Preliminary Design Review Report, file: sae-aero-pdr-report.pdf }
@@ -46,9 +55,9 @@ categories:
 
 **So far:** The design passed its Critical Design Review (CDR) in December 2026. Where it stands:
 
-- **Wing:** High wing with a 94 in span and a NACA 6412 airfoil, taper ratio 0.6 and aspect ratio 6.5 (root chord about 16.5 in, tip chord about 11.5 in, 14.8 in mean aerodynamic chord). Flaperons work as ailerons and droop together for extra lift at takeoff. Struts brace the wing at 55% semi-span. We picked NACA 6412 over the Eppler 423, S1223, NACA 4415 and others for its thickness, gentle stall and drag bucket at Reynolds numbers of 310,000 to 470,000.
+- **Wing:** High wing with a 94 in span and a NACA 6412 airfoil, taper ratio 0.6 and aspect ratio 6.5 (root chord about 16.5 in, tip chord about 11.5 in, 14.8 in mean aerodynamic chord). Flaperons work as ailerons and droop together for extra lift at takeoff. Struts brace the wing at 55% semi-span. We picked NACA 6412 over the Eppler 423, S1223, NACA 4415 and others for its thickness, gentle stall and drag bucket at Reynolds numbers of 310,000 to 470,000. It also ranked first of the five airfoils we scored on lift and ease of building.
 - **Tail:** T-tail with NACA 0012 surfaces: a 25 in horizontal tail (aspect ratio 5, no taper) and a tapered vertical tail (taper ratio 0.6), on a 53 in aluminum boom.
-- **Fuselage:** The side profile is airfoil-shaped, so the body adds lift. The walls are balsa Warren trusses covered in Mylar. Fineness ratio 7 (77 in long, 11 in equivalent diameter).
+- **Fuselage:** The side profile is airfoil-shaped, so the body adds lift. In flow simulations, an upswept tail gave slightly negative lift and the downswept shape we chose gave positive lift. The walls are balsa Warren trusses covered in Mylar. Fineness ratio 7 (77 in long, 11 in equivalent diameter).
 - **Cargo bay:** 31 x 10 in and 8 in tall, holding up to four 2 L bottles laid flat, secured with Velcro straps through floor loops. Split rear doors open upward around the tail boom. The bay is centered on the design CG, so swapping one empty bottle for a filled one moves the CG only about 1 in (about 6.6% MAC at 20 lb).
 - **Landing gear:** Tricycle, with a servo-steered nose wheel.
 - **Propulsion:** Two Spektrum Avian 4260-800Kv motors on Hobbywing Skywalker 80A ESCs, a Gens Ace 4S 2200 mAh 60C LiPo, and counter-rotating 2-blade APC 12x8E props (normal and reverse rotation). Tractor layout with inboard-up rotation, motors at 15% semi-span.
@@ -69,4 +78,4 @@ categories:
 
 **My role:** I'm Head of Aero and Propulsion. I compared the two- and four-motor layouts and landing gear options against the rule limits, laid out the wiring for the motors, ESCs and battery, sized the cargo bay around the bottle dimensions and payload, and built the team's project management workbook for tasks, phases and schedule. I also ran the propulsion trade study and the thrust and takeoff-weight analysis, and modeled all the purchased components in SolidWorks: the motors, ESCs, main and receiver batteries, receiver, servos, spinners and the 2-blade 12x8E props.
 
-**Next:** We build in January 2027, then run ground tests in February: thrust stand, servo load, wing tip load, fail-safe, taxi and timed unloading. Flight tests follow, adding one bottle per flight. The design report is due March 1, 2027, and the competition is in April 2027 in Van Nuys.
+**Next:** We build in January 2027, then run ground tests in February: thrust stand, servo load, wing tip load, fail-safe, taxi and timed unloading. The thrust stand uses a 10 kg load cell and an Arduino. It will check the 7.1 lb per prop estimate and compare 2-blade and 3-blade props. Flight tests follow, adding one bottle per flight. The design report is due March 1, 2027, and the competition is in April 2027 in Van Nuys.

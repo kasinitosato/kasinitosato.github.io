@@ -10,7 +10,7 @@ import turbineSketch from '../content/projects/wind-turbine/07_sketch_concept.jp
 import turbineCalcs from '../content/projects/wind-turbine/11_hand_calcs_power_efficiency.png';
 import pantographBand from '../assets/home/pantograph-final-build.jpg';
 import saeAircraft from '../content/projects/sae-aero/cad_full_aircraft_iso.png';
-import saeTail from '../content/projects/sae-aero/cad_tail_structure.png';
+import saeWing from '../content/projects/sae-aero/cad_wing_structure.png';
 import trainFrame from '../content/punahou/lanakila-express/the-train/images/frame-and-bogies.jpg';
 import trainBender from '../content/punahou/lanakila-express/the-train/images/roller-bender.jpg';
 import trainTrack from '../content/punahou/lanakila-express/the-train/images/track-sections.jpg';
@@ -70,7 +70,7 @@ const buildList: Build[] = [
     slug: 'sae-aero', short: 'SAE Aero Design', info: 'Passed CDR: 24.2 lb predicted max takeoff weight, up 39%',
     media: [
       { image: saeAircraft, alt: 'SolidWorks model of the full aircraft: tapered high wing, two wing-mounted motors and a T-tail on an aluminum boom' },
-      { image: saeTail, alt: 'SolidWorks model of the T-tail structure on the aluminum tail boom' },
+      { image: saeWing, alt: 'SolidWorks model of the wing structure: laser-cut ribs on tube spars, the center box and two motors' },
     ],
     results: [{ label: 'Status', value: 'Passed CDR, build January 2027' }, { label: 'Max takeoff weight', value: '24.2 lb predicted, up 39%' }],
   },
